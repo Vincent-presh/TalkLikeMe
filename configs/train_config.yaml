@@ -1,0 +1,38 @@
+# Training Configuration
+
+# Model
+model_id: "/Users/mac/Documents/School/RoboMe/models/gemma-3-1b-it"  # Local path (Gemma 3 1B fits in MPS)
+
+# Paths
+data:
+  train: "data/processed/train.jsonl"
+  validation: "data/processed/validation.jsonl"
+
+output:
+  sft_adapter: "outputs/sft-adapter"
+  reward_model: "outputs/reward-model"
+  ppo_adapter: "outputs/ppo-adapter"
+
+# SFT Training
+sft:
+  num_epochs: 3
+  batch_size: 2
+  gradient_accumulation_steps: 4
+  learning_rate: 2e-4
+  max_seq_length: 1024
+  lora_r: 64
+  lora_alpha: 16
+  lora_dropout: 0.1
+
+# Reward Model Training
+reward:
+  num_epochs: 1
+  batch_size: 4
+  learning_rate: 1e-5
+  max_length: 512
+
+# PPO Training
+ppo:
+  batch_size: 4
+  learning_rate: 1e-5
+  num_train_epochs: 1

@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+.env
+
+# Project Data (Private)
+data/raw/
+data/processed/
+Chathistory/
+formatted_whatsapp_chats.txt
+*.jsonl
+*.csv
+
+# Models & Outputs (Large files)
+models/
+outputs/
+gpt2-chatbot-v2/
+gemma-chatbot-adapter/
+*.pt
+*.bin
+*.safetensors
+
+# Feedback (Private human preferences)
+feedback/
+
+# Legacy cache files
+cached_lm_*
+
+# OS
+.DS_Store
+
+# IDE & Notebooks
+.vscode/
+.idea/
+.ipynb_checkpoints/
+
+# Training Checkpoints
+checkpoint-*/
+
+# Logs
+*.log
+wandb/
